@@ -72,9 +72,26 @@ html{overscroll-behavior-y:contain}
 .ptk{position:fixed;top:8px;inset-inline-start:8px;z-index:100;padding:10px 16px;border-radius:10px;border:1px solid #334155;background:#1a2336;color:#e5e7eb;font:inherit;font-size:14px;cursor:pointer;transform:translateY(-200%)}
 .ptk:focus-visible{transform:none;outline:2px solid #22c55e;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.ptr.rel{transition:none}.ptr.go svg{animation:none}}
+
+/* From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/grumpy-turtle-41
+   MIT License, Copyright (c) mobinkakei (Mobeen) */
+#vlo{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0b1220;transition:opacity .5s ease,visibility .5s;animation:vlofb .5s ease 4s forwards}
+#vlo.vlo-done{opacity:0;visibility:hidden}
+@keyframes vlofb{to{opacity:0;visibility:hidden}}
+.vlo-wrapper{width:200px;height:60px;position:relative;z-index:1}
+.vlo-circle{width:20px;height:20px;position:absolute;border-radius:50%;background-color:#fff;left:15%;transform-origin:50%;animation:vlo-circle7124 .5s alternate infinite ease}
+@keyframes vlo-circle7124{0%{top:60px;height:5px;border-radius:50px 50px 25px 25px;transform:scaleX(1.7)}40%{height:20px;border-radius:50%;transform:scaleX(1)}100%{top:0%}}
+.vlo-circle:nth-child(2){left:45%;animation-delay:.2s}
+.vlo-circle:nth-child(3){left:auto;right:15%;animation-delay:.3s}
+.vlo-shadow{width:20px;height:4px;border-radius:50%;background-color:rgba(0,0,0,.9);position:absolute;top:62px;transform-origin:50%;z-index:-1;left:15%;filter:blur(1px);animation:vlo-shadow046 .5s alternate infinite ease}
+@keyframes vlo-shadow046{0%{transform:scaleX(1.5)}40%{transform:scaleX(1)}100%{transform:scaleX(.2)}}
+.vlo-shadow:nth-child(5){left:45%;animation-delay:.2s}
+.vlo-shadow:nth-child(6){left:auto;right:15%;animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){#vlo{transition:opacity .25s}.vlo-circle{animation:none!important;top:20px;transform:none}.vlo-shadow{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="vlo" role="status" aria-label="Loading"><div class="vlo-wrapper"><div class="vlo-circle"></div><div class="vlo-circle"></div><div class="vlo-circle"></div><div class="vlo-shadow"></div><div class="vlo-shadow"></div><div class="vlo-shadow"></div></div></div>
 <div class="card">
   <div id="formBox">
     <div class="logo">🎓</div>
@@ -254,6 +271,13 @@ if(st===1){if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8||dy<-8){st=0;return;}if(
 if(e.cancelable)e.preventDefault();pull=Math.min(dy*.5,MAX);draw(pull);},{passive:false});
 function end(){if(st===2){if(pull>=T)go();else reset();}st=0;}
 document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',function(){if(st===2)reset();st=0;},{passive:true});
+})();
+</script>
+<script>
+(function(){var o=document.getElementById('vlo'),t0=Date.now(),d=false;
+function hide(){if(d)return;d=true;o.classList.add('vlo-done');o.setAttribute('aria-hidden','true');}
+function ready(){var w=Math.max(0,900-(Date.now()-t0));setTimeout(hide,w);}
+if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
 })();
 </script>
 </body>
