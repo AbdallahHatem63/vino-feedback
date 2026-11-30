@@ -58,6 +58,20 @@ a.again{display:inline-block;margin-top:14px;color:#93c5fd;cursor:pointer;font-s
 .terms ol{margin:0;padding-inline-start:20px}
 footer{margin:18px 0 4px;margin-bottom:auto;color:#64748b;font-size:12px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.check path{stroke-dashoffset:0}}
+
+/* Pull to refresh (touch only). Built from scratch. */
+html{overscroll-behavior-y:contain}
+.ptr{position:fixed;top:0;left:50%;z-index:98;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:grid;place-items:center;background:#1a2336;border:1px solid #334155;box-shadow:0 8px 24px -6px rgba(0,0,0,.6);transform:translateY(-70px);opacity:0;pointer-events:none;color:#22c55e}
+.ptr svg{width:28px;height:28px;transform:rotate(-90deg)}
+.ptr circle{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:62.8;stroke-dashoffset:62.8}
+.ptr.on{opacity:1}
+.ptr.rel{transition:transform .25s ease,opacity .25s}
+.ptr.go svg{animation:ptrspin .8s linear infinite}
+.ptr.go circle{stroke-dashoffset:15}
+@keyframes ptrspin{to{transform:rotate(270deg)}}
+.ptk{position:fixed;top:8px;inset-inline-start:8px;z-index:100;padding:10px 16px;border-radius:10px;border:1px solid #334155;background:#1a2336;color:#e5e7eb;font:inherit;font-size:14px;cursor:pointer;transform:translateY(-200%)}
+.ptk:focus-visible{transform:none;outline:2px solid #22c55e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ptr.rel{transition:none}.ptr.go svg{animation:none}}
 </style>
 </head>
 <body>
@@ -217,6 +231,30 @@ $("f").addEventListener("submit", function (e) {
 });
 $("msg").addEventListener("input", function () { $("cnt").textContent = this.value.length + " / 2000"; });
 $("again").onclick = function () { $("msg").value = ""; $("cnt").textContent = "0 / 2000"; $("okBox").style.display = "none"; $("formBox").style.display = "block"; };
+</script>
+<script>
+(function(){
+var T=64,MAX=110,R=2*Math.PI*10,tc=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window,
+rm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+el=document.createElement('div'),k=document.createElement('button'),busy=false,y0=0,x0=0,st=0,pull=0;
+el.className='ptr';el.setAttribute('aria-hidden','true');
+el.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>';
+k.type='button';k.className='ptk';k.textContent=''+(document.documentElement.lang==='ar'?'تحديث الصفحة':'Refresh page')+'';
+document.body.appendChild(el);document.body.insertBefore(k,document.body.firstChild);
+var c=el.querySelector('circle');
+function blocked(){var m=document.getElementById('msg');return !!(m&&m.value.trim())}
+function draw(p){var f=Math.min(p/T,1);c.style.strokeDashoffset=62.8*(1-f);el.style.transform='translateY('+(p-34)+'px) rotate('+(p*3)+'deg)';}
+function go(){if(busy)return;busy=true;el.classList.add('rel','on','go');c.style.strokeDashoffset='';el.style.transform='translateY(24px)';setTimeout(function(){location.reload();},rm?250:750);}
+function reset(){el.classList.add('rel');el.classList.remove('on');el.style.transform='translateY(-70px)';pull=0;}
+k.onclick=function(){if(blocked()&&!confirm(''+(document.documentElement.lang==='ar'?'الرسالة اللي كتبتها هتتمسح. تحديث؟':'Your typed message will be lost. Refresh?')+''))return;go();};
+if(!tc)return;
+document.addEventListener('touchstart',function(e){st=0;if(busy||e.touches.length!==1)return;var s=document.scrollingElement||document.documentElement;if(s.scrollTop>0)return;if(e.target.closest&&e.target.closest('input,textarea,select,.sbar,.pop,.dd,.ddl'))return;if(blocked())return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;st=1;},{passive:true});
+document.addEventListener('touchmove',function(e){if(!st||busy)return;var dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
+if(st===1){if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8||dy<-8){st=0;return;}if(dy<6)return;st=2;el.classList.remove('rel');el.classList.add('on');}
+if(e.cancelable)e.preventDefault();pull=Math.min(dy*.5,MAX);draw(pull);},{passive:false});
+function end(){if(st===2){if(pull>=T)go();else reset();}st=0;}
+document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',function(){if(st===2)reset();st=0;},{passive:true});
+})();
 </script>
 </body>
 </html>
