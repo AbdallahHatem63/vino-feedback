@@ -28,6 +28,18 @@ button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;backg
 button:hover{filter:brightness(1.06)}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.65;cursor:wait}
+/* Paper plane send (concept: UI Moments by guanmo-ai; implemented from scratch, no code copied) */
+#btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#btn:disabled.busy{opacity:1}
+.pl{display:inline-flex;width:22px;height:22px;direction:ltr;transition:transform .45s cubic-bezier(.5,0,.8,.4),opacity .35s}
+.pl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pl.pull{transform:translate(-7px,3px) rotate(-8deg);transition:transform .3s ease-out}
+.pl.fly{transform:translate(120px,-44px) rotate(12deg);opacity:0}
+.pl.pre{transform:translate(-90px,0);opacity:0;transition:none}
+.pl.back{transition:transform .55s cubic-bezier(.2,.8,.3,1),opacity .4s}
+#btn.sent{background:linear-gradient(135deg,#34d399,#22c55e)}
+@media (prefers-reduced-motion:reduce){.pl,.pl.pull,.pl.fly,.pl.pre,.pl.back{transform:none!important;opacity:1!important}}
 .hp{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);opacity:0;pointer-events:none}
 .ok{text-align:center;padding:16px 0;position:relative}
 .check{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:pop .45s cubic-bezier(.2,1.4,.4,1) both,ring 1.4s .3s ease-out}
@@ -71,7 +83,7 @@ footer{margin:18px 0 4px;margin-bottom:auto;color:#64748b;font-size:12px;text-al
       <label for="contact" data-t="lContact"></label>
       <input id="contact" maxlength="80">
       <input class="hp" id="hp" tabindex="-1" aria-hidden="true">
-      <button id="btn" type="submit" data-t="send"></button>
+      <button id="btn" type="submit"><span class="pl" id="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span id="bl" data-t="send"></span></button>
       <p class="agree" data-t="agree"></p>
       <div class="err" id="err"></div>
     </form>
@@ -104,7 +116,7 @@ var I18N = {
     sub: "اكتب لنا شكوى أو سؤال أو مشكلة أو اقتراح، ورأيك بيوصلنا مباشرة",
     lKind: "نوع الرسالة", oSuggestion: "💡 اقتراح", oComplaint: "😕 شكوى", oProblem: "🛠️ مشكلة", oQuestion: "❓ سؤال",
     lMsg: "اكتب رسالتك", pMsg: "اكتب هنا...", lName: "اسمك (اختياري)", lContact: "تليجرام أو إيميل للتواصل (اختياري)",
-    send: "إرسال", sending: "بيتبعت...", agree: "بإرسالك الرسالة فإنك توافق على الشروط والأحكام الموضحة أدناه",
+    send: "إرسال", sent: "تم الإرسال", sending: "بيتبعت...", agree: "بإرسالك الرسالة فإنك توافق على الشروط والأحكام الموضحة أدناه",
     thanks: "شكرا لوقتك", again: "إرسال رسالة تانية",
     ok_suggestion: "تم بنجاح إضافة اقتراحك وسينفذ قريبا", ok_complaint: "تم بنجاح استلام شكواك وسيتم النظر فيها قريبا",
     ok_problem: "تم بنجاح استلام مشكلتك وسيتم حلها قريبا", ok_question: "تم بنجاح استلام سؤالك وسيتم الرد عليه قريبا",
@@ -123,7 +135,7 @@ var I18N = {
     sub: "Send us a complaint, question, problem or suggestion. We get it directly.",
     lKind: "Message type", oSuggestion: "💡 Suggestion", oComplaint: "😕 Complaint", oProblem: "🛠️ Problem", oQuestion: "❓ Question",
     lMsg: "Your message", pMsg: "Write here...", lName: "Your name (optional)", lContact: "Telegram or email to reach you (optional)",
-    send: "Send", sending: "Sending...", agree: "By sending, you agree to the terms and conditions below",
+    send: "Send", sent: "Sent", sending: "Sending...", agree: "By sending, you agree to the terms and conditions below",
     thanks: "Thanks for your time", again: "Send another message",
     ok_suggestion: "Your suggestion was added successfully and will be implemented soon", ok_complaint: "Your complaint was received and will be looked into soon",
     ok_problem: "Your problem was received and will be solved soon", ok_question: "Your question was received and will be answered soon",
@@ -152,6 +164,20 @@ var $ = function (id) { return document.getElementById(id); };
 Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) { el.textContent = T[el.getAttribute("data-t")]; });
 Array.prototype.forEach.call(document.querySelectorAll("[data-p]"), function (el) { el.placeholder = T[el.getAttribute("data-p")]; });
 function san(v, n) { return String(v || "").replace(/[\u0000-\u0008\u000b-\u001f<>]/g, "").trim().slice(0, n); }
+var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function planeReset() { var b = $("btn"); b.disabled = false; b.classList.remove("busy", "sent"); $("bl").textContent = T.send; $("pl").className = "pl"; }
+function planeSend(done) {
+  var p = $("pl"), b = $("btn");
+  $("bl").textContent = T.sent; b.classList.add("sent");
+  if (RM) { setTimeout(done, 900); return; }
+  p.className = "pl fly";
+  setTimeout(function () {
+    p.className = "pl pre";
+    void p.offsetWidth;
+    p.className = "pl back";
+    setTimeout(done, 1300);
+  }, 520);
+}
 $("f").addEventListener("submit", function (e) {
   e.preventDefault();
   var err = $("err"); err.style.display = "none";
@@ -161,7 +187,7 @@ $("f").addEventListener("submit", function (e) {
   var last = +localStorage.getItem("vino_fb_last") || 0;
   if (Date.now() - last < 20000) { err.textContent = T.eWait; err.style.display = "block"; return; }
   var k = $("kind").value, btn = $("btn");
-  btn.disabled = true; btn.textContent = T.sending;
+  btn.disabled = true; btn.classList.add("busy"); $("bl").textContent = T.sending; $("pl").className = "pl pull"; var sentOk = false;
   var ar = I18N.ar.kinds[k];
   var payload = {
     _subject: "فينو | " + ar + " جديدة",
@@ -181,12 +207,13 @@ $("f").addEventListener("submit", function (e) {
     .then(function (d) {
       if (d && (d.success === "true" || d.success === true)) {
         localStorage.setItem("vino_fb_last", String(Date.now()));
+        sentOk = true;
         $("okMsg").textContent = T["ok_" + k];
-        $("formBox").style.display = "none"; $("okBox").style.display = "block";
+        planeSend(function () { $("formBox").style.display = "none"; $("okBox").style.display = "block"; planeReset(); });
       } else { throw new Error((d && d.message) || "failed"); }
     })
     .catch(function () { err.textContent = T.eFail; err.style.display = "block"; })
-    .then(function () { btn.disabled = false; btn.textContent = T.send; });
+    .then(function () { if (!sentOk) { planeReset(); } });
 });
 $("msg").addEventListener("input", function () { $("cnt").textContent = this.value.length + " / 2000"; });
 $("again").onclick = function () { $("msg").value = ""; $("cnt").textContent = "0 / 2000"; $("okBox").style.display = "none"; $("formBox").style.display = "block"; };
