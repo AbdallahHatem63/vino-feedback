@@ -153,9 +153,22 @@ html[data-theme=light] .ptr,html[data-theme=light] .ptk{background:#fff;border-c
 html[data-theme=light] .ptr{color:#16a34a}
 html[data-theme=light] .ptk{color:#0f172a}
 html[data-theme=light] .sx-wrapper .sx-icon{box-shadow:0 4px 14px rgba(15,23,42,.18)}
+
+/* From Uiverse.io by dylanharriscameron - https://uiverse.io/dylanharriscameron/stupid-mole-90
+   MIT License, Copyright (c) dylanharriscameron (Dylan) */
+.eb-edge{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;contain:strict;padding:12px;box-sizing:border-box;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.eb-blob{position:absolute;left:0;top:0;width:56vmax;height:56vmax;max-width:520px;max-height:520px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#22d3ee);filter:blur(26px);opacity:.55;will-change:transform;animation:eb-orbit 5s ease infinite}
+.eb-b2{animation-delay:-2.5s;background:linear-gradient(135deg,#22d3ee,#3b82f6);opacity:.45}
+@keyframes eb-orbit{0%{transform:translate3d(-30%,-30%,0)}25%{transform:translate3d(calc(100vw - 70%),-30%,0)}50%{transform:translate3d(calc(100vw - 70%),calc(100vh - 70%),0)}75%{transform:translate3d(-30%,calc(100vh - 70%),0)}100%{transform:translate3d(-30%,-30%,0)}}
+.eb-frame{position:fixed;inset:5px;z-index:41;pointer-events:none;border-radius:18px;border:2px solid rgba(186,215,255,.38);box-shadow:inset 0 0 18px rgba(96,165,250,.18)}
+html[data-theme=light] .eb-blob{opacity:.4}
+html[data-theme=light] .eb-b2{opacity:.32}
+html[data-theme=light] .eb-frame{border-color:rgba(37,99,235,.32);box-shadow:inset 0 0 18px rgba(37,99,235,.12)}
+@media (prefers-reduced-motion:reduce){.eb-blob{animation:none;transform:translate3d(-30%,-30%,0)}.eb-b2{transform:translate3d(calc(100vw - 70%),calc(100vh - 70%),0)}}
 </style>
 </head>
 <body>
+<div class="eb-edge" aria-hidden="true"><span class="eb-blob"></span><span class="eb-blob eb-b2"></span></div><div class="eb-frame" aria-hidden="true"></div>
 <div id="vlo" role="status" aria-label="Loading"><div class="vlo-wrapper"><div class="vlo-circle"></div><div class="vlo-circle"></div><div class="vlo-circle"></div><div class="vlo-shadow"></div><div class="vlo-shadow"></div><div class="vlo-shadow"></div></div></div>
 <div class="card">
   <div class="ts-slot"><label class="ts-theme"><input class="ts-in" id="ts-in" type="checkbox" role="switch" aria-checked="true" checked><span class="ts-track"></span><span class="ts-knob"><span class="ts-icon" aria-hidden="true"><span class="ts-p ts-p1"></span><span class="ts-p ts-p2"></span><span class="ts-p ts-p3"></span><span class="ts-p ts-p4"></span><span class="ts-p ts-p5"></span><span class="ts-p ts-p6"></span><span class="ts-p ts-p7"></span><span class="ts-p ts-p8"></span><span class="ts-p ts-p9"></span></span></span></label></div>
