@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://formsubmit.co; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="origin">
@@ -110,11 +111,54 @@ html{overscroll-behavior-y:contain}
 .sx-wrapper .sx-facebook:focus-within,.sx-wrapper .sx-facebook:focus-within .sx-tooltip,.sx-wrapper .sx-facebook:focus-within .sx-tooltip::before{background:#1877f2;color:#fff}
 .sx-wrapper .sx-instagram:focus-within,.sx-wrapper .sx-instagram:focus-within .sx-tooltip,.sx-wrapper .sx-instagram:focus-within .sx-tooltip::before{background:#e4405f;color:#fff}
 @media (prefers-reduced-motion:reduce){.sx-wrapper .sx-icon,.sx-wrapper .sx-tooltip,.sx-wrapper .sx-tooltip::before{transition:none}}
+
+/* From Uiverse.io by JkHuger - https://uiverse.io/JkHuger/old-falcon-20
+   MIT License, Copyright (c) JkHuger (JkHuger) */
+.ts-theme{--ts-t:.3s;position:relative;display:inline-block;direction:ltr;flex:none;font-size:9px;width:6em;height:3em;margin:6px 8px;vertical-align:middle;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ts-in{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.ts-track{position:absolute;inset:0;border-radius:25%/50%;background:hsl(48,90%,85%);box-shadow:inset 0 0 0 1px hsla(40,60%,40%,.25);transition:background var(--ts-t)}
+.ts-knob{position:absolute;top:.25em;left:.25em;width:2.5em;height:2.5em;border-radius:50%;background:hsl(46,92%,62%);transition:transform var(--ts-t),background var(--ts-t)}
+.ts-icon{position:absolute;inset:0}
+.ts-p{position:absolute;left:50%;top:50%;width:.2em;height:.5em;margin:-1.0em 0 0 -.1em;border-radius:.1em;background:hsl(36,90%,32%);transform-origin:50% 1.0em;transition:transform var(--ts-t),opacity var(--ts-t),background var(--ts-t)}
+.ts-p1{width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;border-radius:50%;background:transparent;border:.22em solid hsl(36,90%,32%);box-sizing:border-box;transform-origin:50% 50%}
+.ts-p2{transform:rotate(0deg)}.ts-p3{transform:rotate(45deg)}.ts-p4{transform:rotate(90deg)}.ts-p5{transform:rotate(135deg)}.ts-p6{transform:rotate(180deg)}.ts-p7{transform:rotate(225deg)}.ts-p8{transform:rotate(270deg)}.ts-p9{transform:rotate(315deg)}
+.ts-in:checked ~ .ts-track{background:hsl(198,90%,15%);box-shadow:inset 0 0 0 1px hsla(198,80%,60%,.25)}
+.ts-in:checked ~ .ts-knob{transform:translateX(3em);background:hsl(190,85%,55%)}
+.ts-in:checked ~ .ts-knob .ts-p1{border-color:transparent;background:transparent;box-shadow:inset -.38em -.1em 0 0 hsl(198,90%,12%);transform:rotate(-20deg);width:1.3em;height:1.3em;margin:-.65em 0 0 -.65em}
+.ts-in:checked ~ .ts-knob .ts-p:not(.ts-p1){opacity:0;transform:rotate(180deg) scale(.2)}
+.ts-in:focus-visible ~ .ts-track{outline:3px solid #22d3b6;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ts-track,.ts-knob,.ts-p{transition:none!important}}
+
+/* light theme */
+.card{position:relative}
+.ts-slot{position:absolute;top:26px;inset-inline-end:24px;line-height:0}
+.ts-slot .ts-theme{margin:6px 0}
+html[data-theme=light] body{color:#0f172a;background:radial-gradient(900px 500px at 85% -10%,rgba(34,197,94,.14),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(99,102,241,.12),transparent 60%),#f1f5f9}
+html[data-theme=light] .card{background:linear-gradient(180deg,#fff,#fbfdff);border-color:#e2e8f0;box-shadow:0 18px 50px rgba(15,23,42,.12)}
+html[data-theme=light] .intro{color:#15803d}
+html[data-theme=light] p.sub{color:#52607a}
+html[data-theme=light] label{color:#334155}
+html[data-theme=light] select,html[data-theme=light] input,html[data-theme=light] textarea{background:#fff;border-color:#cbd5e1;color:#0f172a}
+html[data-theme=light] .cnt{color:#64748b}
+html[data-theme=light] .agree{color:#64748b}
+html[data-theme=light] .err{background:#fee2e2;color:#991b1b}
+html[data-theme=light] a.again{color:#2563eb}
+html[data-theme=light] .terms{background:#fff;border-color:#e2e8f0;color:#475569}
+html[data-theme=light] .terms h2{color:#1e293b}
+html[data-theme=light] footer{color:#64748b}
+html[data-theme=light] #vlo{background:#f1f5f9}
+html[data-theme=light] .vlo-circle{background-color:#16a34a}
+html[data-theme=light] .vlo-shadow{background-color:rgba(15,23,42,.35)}
+html[data-theme=light] .ptr,html[data-theme=light] .ptk{background:#fff;border-color:#cbd5e1;box-shadow:0 8px 24px -8px rgba(15,23,42,.3)}
+html[data-theme=light] .ptr{color:#16a34a}
+html[data-theme=light] .ptk{color:#0f172a}
+html[data-theme=light] .sx-wrapper .sx-icon{box-shadow:0 4px 14px rgba(15,23,42,.18)}
 </style>
 </head>
 <body>
 <div id="vlo" role="status" aria-label="Loading"><div class="vlo-wrapper"><div class="vlo-circle"></div><div class="vlo-circle"></div><div class="vlo-circle"></div><div class="vlo-shadow"></div><div class="vlo-shadow"></div><div class="vlo-shadow"></div></div></div>
 <div class="card">
+  <div class="ts-slot"><label class="ts-theme"><input class="ts-in" id="ts-in" type="checkbox" role="switch" aria-checked="true" checked><span class="ts-track"></span><span class="ts-knob"><span class="ts-icon" aria-hidden="true"><span class="ts-p ts-p1"></span><span class="ts-p ts-p2"></span><span class="ts-p ts-p3"></span><span class="ts-p ts-p4"></span><span class="ts-p ts-p5"></span><span class="ts-p ts-p6"></span><span class="ts-p ts-p7"></span><span class="ts-p ts-p8"></span><span class="ts-p ts-p9"></span></span></span></label></div>
   <div id="formBox">
     <div class="logo">🎓</div>
     <h1 data-t="brand"></h1>
@@ -300,6 +344,13 @@ document.addEventListener('touchend',end,{passive:true});document.addEventListen
 function hide(){if(d)return;d=true;o.classList.add('vlo-done');o.setAttribute('aria-hidden','true');}
 function ready(){var w=Math.max(0,900-(Date.now()-t0));setTimeout(hide,w);}
 if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
+})();
+</script>
+<script>
+(function(){var K='theme',r=document.documentElement,i=document.getElementById('ts-in'),ar=r.lang==='ar';
+i.setAttribute('aria-label',ar?'الوضع الداكن':'Dark mode');
+i.checked=r.getAttribute('data-theme')!=='light';i.setAttribute('aria-checked',i.checked);
+i.addEventListener('change',function(){var d=i.checked;r.setAttribute('data-theme',d?'dark':'light');i.setAttribute('aria-checked',d);try{localStorage.setItem(K,d?'dark':'light')}catch(e){}});
 })();
 </script>
 </body>
