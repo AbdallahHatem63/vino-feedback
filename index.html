@@ -189,7 +189,53 @@ html[data-theme=light] .eb-frame{border-color:rgba(37,99,235,.32);box-shadow:ins
 .fc-b:hover{background:rgba(127,127,127,.14)}
 .fc-b:focus-visible{outline:2px solid #22d3b6;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.fc-face .fc-eyes,.fc-face .fc-eye-lid,.fc-face .fc-mouth-left,.fc-face .fc-mouth-right,.fc-face .fc-nose,.fc-face .fc-pupil{animation:none!important}.fc-face .fc-eyes{transform:translateY(15px)}.fc-face .fc-nose{transform:translateY(22.5px)}}
-#vf[hidden]{display:none}</style>
+#vf[hidden]{display:none}
+/* From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/great-seahorse-44
+   MIT License, Copyright (c) satyamchaudharydev (satyam) */
+.dn-btn{display:inline-flex;align-items:center;gap:.6em;padding:.8em 1.1em;border:0;border-radius:30px;color:#fff;font:inherit;font-weight:bold;cursor:pointer;text-shadow:2px 2px 3px rgba(136,0,136,.5);background:linear-gradient(15deg,#880088,#aa2068,#cc3f47,#de6f3d,#f09f33,#de6f3d,#cc3f47,#aa2068,#880088) no-repeat;background-size:300%;background-position:left;transition:background-position .3s,background-size .3s;-webkit-tap-highlight-color:transparent}
+.dn-btn svg{width:1.5em;height:1em;flex:none;fill:transparent;stroke:#fff;stroke-width:2;transition:fill .3s}
+.dn-btn:hover,.dn-btn:focus-visible{background-position:right;background-size:320%}
+.dn-btn:hover svg,.dn-btn:focus-visible svg{fill:#fff}
+.dn-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #22d3b6}
+.dn-sec{width:100%;max-width:520px;margin:22px auto 0;padding:22px 20px;text-align:center;border-radius:16px;border:1px solid rgba(148,163,184,.22);background:rgba(148,163,184,.08);box-sizing:border-box}
+.dn-sec p{margin:0 0 14px;color:inherit;opacity:.85}
+.dn-ov{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.dn-ov.o{display:flex}
+.dn-pn{position:relative;overflow-x:hidden;width:100%;max-width:380px;max-height:88vh;overflow:auto;box-sizing:border-box;padding:24px 20px 20px;border-radius:18px;background:#141b34;color:#eaf0ff;border:1px solid #232c4f;box-shadow:0 24px 60px rgba(0,0,0,.5);text-align:center;line-height:1.7}
+.dn-pn h2{margin:0 0 6px;font-size:1.2rem}
+.dn-pn p{margin:0 0 12px;opacity:.85;font-size:.95rem}
+.dn-x{position:absolute;top:8px;inset-inline-start:8px;width:44px;height:44px;border:0;border-radius:10px;background:none;color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+.dn-x:hover{background:rgba(127,127,127,.18)}
+.dn-x:focus-visible,.dn-cp:focus-visible{outline:2px solid #22d3b6;outline-offset:2px}
+.dn-qr{display:grid;place-items:center;width:150px;height:150px;margin:0 auto 14px;border:2px dashed rgba(148,163,184,.5);border-radius:14px;font-size:.85rem;opacity:.7;box-sizing:border-box}
+.dn-row{display:flex;gap:8px;direction:ltr;margin:0 0 12px}
+.dn-ad{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px dashed rgba(148,163,184,.5);background:rgba(127,127,127,.1);color:inherit;font:inherit;text-align:center;opacity:.7}
+.dn-cp{padding:10px 16px;border-radius:10px;border:1px solid rgba(148,163,184,.5);background:none;color:inherit;font:inherit;font-weight:700;opacity:.55;cursor:not-allowed}
+.dn-nt{font-size:.85rem;opacity:.75;margin:0}
+html.dn-lock{overflow:hidden}
+html[data-theme=light] .dn-sec{background:#fff;border-color:#e2e8f0}
+html[data-theme=light] .dn-pn{background:#fff;color:#0f172a;border-color:#e2e8f0;box-shadow:0 24px 60px rgba(15,23,42,.25)}
+html[data-theme=light] .dn-ov{background:rgba(15,23,42,.4)}
+@media (prefers-reduced-motion:reduce){.dn-btn,.dn-btn svg{transition:none}.dn-btn:hover,.dn-btn:focus-visible{background-position:left;background-size:300%}}
+
+.dn-f{display:block;text-align:start}
+.dn-f label{display:block;margin:0 0 4px;font-size:.88rem;font-weight:700}
+.dn-pn .dn-in{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.45);background:rgba(127,127,127,.1);color:inherit;font:inherit;font-size:16px;line-height:1.5;height:auto}
+.dn-pn textarea.dn-in{min-height:70px;resize:vertical}
+.dn-pn .dn-in:focus-visible{outline:2px solid #22d3b6;outline-offset:1px}
+.dn-hp{position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden;pointer-events:none}
+.dn-er{display:none;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#7f1d1d;color:#fecaca;font-size:.9rem}
+html[data-theme=light] .dn-er{background:#fee2e2;color:#991b1b}
+.dn-go{display:block;width:100%;margin:4px 0 0;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#22d3b6);color:#fff;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.dn-go:disabled{opacity:.6;cursor:wait}
+.dn-go:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #22d3b6}
+.dn-ok{display:none;text-align:center}
+.dn-okm{margin:6px 0 14px;padding:12px;border-radius:12px;background:#14532d;color:#bbf7d0;font-weight:700}
+html[data-theme=light] .dn-okm{background:#dcfce7;color:#166534}
+.dn-bad{display:none}
+.dn-pn .fc-face{width:110px}
+.dn-pn .fc-b{margin-top:4px}
+.dn-sec .dn-btn{width:auto;margin:0;font-size:15px;box-shadow:none}.dn-sec p{font-size:14px}.dn-sec .dn-btn:focus-visible{box-shadow:0 0 0 6px #22d3b6}.dn-sec{color:#cbd5e1}html[data-theme=light] .dn-sec{color:#334155}.dn-pn .dn-go{width:100%;margin:4px 0 0}.dn-pn .dn-x{width:44px;margin:0}.dn-pn .dn-x{background:none;box-shadow:none;border:0;padding:0;margin:0;color:inherit;font-size:1.6rem}.dn-pn .fc-b{width:auto;padding:10px 22px}</style>
 </head>
 <body>
 <div class="eb-edge" aria-hidden="true"><span class="eb-blob"></span><span class="eb-blob eb-b2"></span></div><div class="eb-frame" aria-hidden="true"></div>
@@ -243,6 +289,21 @@ html[data-theme=light] .eb-frame{border-color:rgba(37,99,235,.32);box-shadow:ins
     <li data-t="t5"></li>
   </ol>
 </section>
+<!-- From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/great-seahorse-44
+   MIT License, Copyright (c) satyamchaudharydev (satyam) -->
+<section class="dn-sec" id="donate"><p id="dn-line">لو الموقع ساعدك وعايز تدعمه، أي مبلغ بيفرق</p><button type="button" class="dn-btn" id="dn-open" aria-haspopup="dialog"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="m18 0 8 12 10-8-4 20H4L0 4l10 8 8-12z"/></svg><span id="dn-lbl">تبرع لنا الآن</span></button></section>
+<div class="dn-ov" id="dn-ov"><div class="dn-pn" role="dialog" aria-modal="true" aria-labelledby="dn-h"><button type="button" class="dn-x" id="dn-x" aria-label="إغلاق">&times;</button><h2 id="dn-h">ادعمنا بتبرعك</h2>
+<form class="dn-f" id="dn-f" novalidate><p id="dn-p" style="text-align:center">سيب بياناتك وهنتواصل معاك بتفاصيل التبرع. مفيش أي دفع على الصفحة دي.</p>
+<div class="dn-er" id="dn-er" role="alert"></div>
+<label for="dn-name" id="dn-ln">الاسم</label><input class="dn-in" id="dn-name" type="text" maxlength="60" autocomplete="name">
+<label for="dn-ct" id="dn-lc">طريقة التواصل (إيميل أو تيليجرام)</label><input class="dn-in" id="dn-ct" type="text" maxlength="80" autocomplete="off" dir="auto">
+<label for="dn-am" id="dn-la">المبلغ (اختياري)</label><input class="dn-in" id="dn-am" type="text" inputmode="decimal" maxlength="20" autocomplete="off">
+<label for="dn-nt" id="dn-lt">ملاحظة (اختياري)</label><textarea class="dn-in" id="dn-nt" maxlength="500"></textarea>
+<input class="dn-hp" id="dn-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="dn-go" id="dn-go">إرسال الطلب</button></form>
+<div class="dn-ok" id="dn-ok" role="status"><div class="dn-okm" id="dn-okm">وصلنا طلبك، هنكلمك في أقرب وقت</div><button type="button" class="fc-b" id="dn-done">تمام</button></div>
+<div class="dn-bad fc-box" id="dn-bad" role="alert"><svg class="fc-face" viewBox="0 0 320 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="25"><g class="fc-eyes" transform="translate(0,112.5)"><g transform="translate(15,0)"><polyline class="fc-eye-lid" points="37,0 0,120 75,120"/><polyline class="fc-pupil" points="55,120 55,155" stroke-dasharray="35 35"/></g><g transform="translate(230,0)"><polyline class="fc-eye-lid" points="37,0 0,120 75,120"/><polyline class="fc-pupil" points="55,120 55,155" stroke-dasharray="35 35"/></g></g><rect class="fc-nose" x="132.5" y="112.5" width="55" height="155" rx="4" ry="4"/><g transform="translate(65,334)" stroke-dasharray="102 102"><path class="fc-mouth-left" d="M 0 30 C 0 30 40 0 95 0"/><path class="fc-mouth-right" d="M 95 0 C 150 0 190 30 190 30"/></g></g></svg><p class="fc-t" id="dn-bt">الإرسال مجربش، جرب تاني</p><button type="button" class="fc-b" id="dn-retry">جرب تاني</button></div>
+</div></div>
 <footer><span data-t="footer"></span><br><ul class="sx-wrapper" aria-label="Social"><li class="sx-icon sx-facebook"><a href="https://www.facebook.com/abdallah.hatem.462120" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg><span class="sx-tooltip">فيسبوك</span></a></li><li class="sx-icon sx-tiktok"><a href="https://www.tiktok.com/@beboai3" target="_blank" rel="noopener noreferrer" aria-label="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="sx-tooltip">تيك توك</span></a></li><li class="sx-icon sx-instagram"><a href="https://www.instagram.com/abdallahhatem10/" target="_blank" rel="noopener noreferrer" aria-label="انستجرام"><svg class="sx-st" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="sx-tooltip">انستجرام</span></a></li></ul></footer>
 <script>
 // عنوان الاستلام (FormSubmit.co): مجاني من غير كارت
@@ -395,6 +456,38 @@ i.addEventListener('change',function(){var d=i.checked;r.setAttribute('data-them
 </script>
 <script>
 document.getElementById('vf-b').onclick=function(){document.getElementById('btn').click();};
+</script>
+<script>
+(function(){var TO="f15c898446a70e0fcea8d94d0eb97c79",SUBJ="طلب تبرع من صفحة فينو",PAGE="Vino";
+var q=function(i){return document.getElementById(i)};
+var o=q('dn-open'),ov=q('dn-ov'),x=q('dn-x'),f=q('dn-f'),er=q('dn-er'),h=document.documentElement;
+var en=(typeof LANG!=='undefined'&&LANG!=='ar');
+var D={ar:{e1:'اكتب اسمك وطريقة التواصل',e2:'استنى شوية قبل ما تبعت طلب تاني',sending:'بيتبعت...',send:'إرسال الطلب'},en:{e1:'Please enter your name and a way to reach you',e2:'Please wait a moment before sending another request',sending:'Sending...',send:'Send request'}};
+var T=en?D.en:D.ar;
+if(en){var s={'dn-line':'If this site helped you and you want to support it, any amount counts','dn-lbl':'Donate now','dn-h':'Support us','dn-p':'Leave your details and we will reach out with the donation details. There is no payment on this page.','dn-ln':'Name','dn-lc':'How to reach you (email or Telegram)','dn-la':'Amount (optional)','dn-lt':'Note (optional)','dn-go':'Send request','dn-okm':'We got your request, we will contact you soon','dn-done':'Done','dn-bt':'Sending failed, try again','dn-retry':'Try again'};
+for(var k in s){var e=q(k);if(e)e.textContent=s[k];}x.setAttribute('aria-label','Close');}
+function view(v){f.style.display=v==='f'?'block':'none';q('dn-ok').style.display=v==='ok'?'block':'none';q('dn-bad').style.display=v==='bad'?'block':'none';}
+function foc(){var a=[].slice.call(ov.querySelectorAll('button,input,textarea')).filter(function(n){return !n.disabled&&n.tabIndex>=0&&n.offsetParent!==null});return a;}
+function op(){view('f');er.style.display='none';ov.classList.add('o');h.classList.add('dn-lock');q('dn-name').focus();}
+function cl(){ov.classList.remove('o');h.classList.remove('dn-lock');o.focus();}
+o.onclick=op;x.onclick=cl;q('dn-done').onclick=cl;
+ov.addEventListener('click',function(e){if(e.target===ov)cl();});
+document.addEventListener('keydown',function(e){if(!ov.classList.contains('o'))return;if(e.key==='Escape'){e.preventDefault();cl();}else if(e.key==='Tab'){var a=foc();if(!a.length)return;var i=a.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();a[a.length-1].focus();}else if(!e.shiftKey&&(i===a.length-1||i<0)){e.preventDefault();a[0].focus();}}});
+function san(v,n){return String(v||'').replace(/[\u0000-\u001f\u007f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);}
+function submit(ev){if(ev)ev.preventDefault();er.style.display='none';
+if(q('dn-hp').value)return;
+var nm=san(q('dn-name').value,60),ct=san(q('dn-ct').value,80),am=san(q('dn-am').value,20),nt=san(q('dn-nt').value,500);
+if(nm.length<2||ct.length<3){er.textContent=T.e1;er.style.display='block';return;}
+var last=0;try{last=+localStorage.getItem('dn_last')||0}catch(e){}
+if(Date.now()-last<20000){er.textContent=T.e2;er.style.display='block';return;}
+var b=q('dn-go');b.disabled=true;b.textContent=T.sending;
+var pl={_subject:SUBJ,_template:'table',_captcha:'false','الاسم':nm,'التواصل':ct,'المبلغ':am||'-','ملاحظة':nt||'-','الصفحة':PAGE};
+fetch('https://formsubmit.co/ajax/'+encodeURIComponent(TO),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(pl)}).then(function(r){return r.json().catch(function(){return{}})}).then(function(d){
+if(d&&(d.success==='true'||d.success===true)){try{localStorage.setItem('dn_last',String(Date.now()))}catch(e){}f.reset();view('ok');q('dn-done').focus();}else{throw new Error('failed')}
+}).catch(function(){view('bad');q('dn-retry').focus();}).then(function(){b.disabled=false;b.textContent=T.send;});}
+f.addEventListener('submit',submit);
+q('dn-retry').onclick=function(){view('f');submit();};
+})();
 </script>
 </body>
 </html>
