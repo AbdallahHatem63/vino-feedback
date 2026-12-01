@@ -165,7 +165,29 @@ html[data-theme=light] .eb-blob{opacity:.4}
 html[data-theme=light] .eb-b2{opacity:.32}
 html[data-theme=light] .eb-frame{border-color:rgba(37,99,235,.32);box-shadow:inset 0 0 18px rgba(37,99,235,.12)}
 @media (prefers-reduced-motion:reduce){.eb-blob{animation:none;transform:translate3d(-30%,-30%,0)}.eb-b2{transform:translate3d(calc(100vw - 70%),calc(100vh - 70%),0)}}
-</style>
+
+/* From Uiverse.io by preet_7613 - https://uiverse.io/preet_7613/new-cougar-63
+   MIT License, Copyright (c) preet_7613 (Preet) */
+.fc-face{display:block;width:130px;max-width:46vw;height:auto;margin:0 auto 10px;color:inherit;overflow:visible}
+.fc-face *{fill:none;stroke:currentColor;stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
+.fc-face .fc-all{opacity:.88;animation:fc-up .6s ease-out both}
+.fc-face .fc-nose{animation:fc-nose .8s .3s ease-out both}
+.fc-face .fc-arc{stroke-dasharray:102;animation:fc-draw .8s .3s ease-out both}
+.fc-face .fc-lid{animation:fc-blink 4s 1.1s infinite}
+.fc-face .fc-pup{animation:fc-look 4s 1.1s infinite}
+@keyframes fc-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:.88}}
+@keyframes fc-nose{from{transform:translateY(-14px)}to{transform:none}}
+@keyframes fc-draw{from{stroke-dashoffset:102}to{stroke-dashoffset:0}}
+@keyframes fc-blink{0%,40%,50%,100%{transform:none}43%,47%{transform:translateY(17.5px)}}
+@keyframes fc-look{0%,15%,100%{transform:none}25%,45%{transform:translateX(-9px)}55%,70%{transform:translateX(9px) translateY(4px)}85%{transform:translateY(5px)}}
+.fc-box{text-align:center}
+.fc-t{font-weight:700;margin:0 0 4px}
+.fc-s{margin:0 0 14px;font-size:.9em;opacity:.75}
+.fc-b{display:inline-block;padding:10px 22px;border-radius:12px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.fc-b:hover{background:rgba(127,127,127,.14)}
+.fc-b:focus-visible{outline:2px solid #22d3b6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fc-face .fc-all,.fc-face .fc-nose,.fc-face .fc-arc,.fc-face .fc-lid,.fc-face .fc-pup{animation:none!important}}
+#vf[hidden]{display:none}</style>
 </head>
 <body>
 <div class="eb-edge" aria-hidden="true"><span class="eb-blob"></span><span class="eb-blob eb-b2"></span></div><div class="eb-frame" aria-hidden="true"></div>
@@ -196,6 +218,9 @@ html[data-theme=light] .eb-frame{border-color:rgba(37,99,235,.32);box-shadow:ins
       <button id="btn" type="submit"><span class="pl" id="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span id="bl" data-t="send"></span></button>
       <p class="agree" data-t="agree"></p>
       <div class="err" id="err"></div>
+      <!-- From Uiverse.io by preet_7613 - https://uiverse.io/preet_7613/new-cougar-63
+   MIT License, Copyright (c) preet_7613 (Preet) -->
+<div class="fc-box" id="vf" role="alert" hidden style="margin-top:16px"><svg class="fc-face" viewBox="0 0 270 235" aria-hidden="true" focusable="false"><g class="fc-all"><g class="fc-lid"><path d="M42 78 L98 78 L70 36 Z"/><path d="M172 78 L228 78 L200 36 Z"/></g><g class="fc-pup"><path d="M70 112 L72 112"/><path d="M200 112 L202 112"/></g><rect class="fc-nose" x="118" y="102" width="34" height="46" rx="14"/><path class="fc-arc" d="M62 182 C84 212 118 212 135 192"/><path class="fc-arc" d="M135 192 C152 212 186 212 208 182"/></g></svg><p class="fc-t" id="vf-t"></p><p class="fc-s" id="vf-s"></p><button type="button" class="fc-b" id="vf-b"></button></div>
     </form>
   </div>
   <div id="okBox" class="ok" style="display:none">
@@ -290,7 +315,7 @@ function planeSend(done) {
 }
 $("f").addEventListener("submit", function (e) {
   e.preventDefault();
-  var err = $("err"); err.style.display = "none";
+  var err = $("err"); err.style.display = "none"; $("vf").hidden = true;
   if ($("hp").value) { return; }
   var msg = san($("msg").value, 2000);
   if (msg.length < 3) { err.textContent = T.eEmpty; err.style.display = "block"; return; }
@@ -322,7 +347,7 @@ $("f").addEventListener("submit", function (e) {
         planeSend(function () { $("formBox").style.display = "none"; $("okBox").style.display = "block"; planeReset(); });
       } else { throw new Error((d && d.message) || "failed"); }
     })
-    .catch(function () { err.textContent = T.eFail; err.style.display = "block"; })
+    .catch(function () { var ar = LANG === "ar"; $("vf-t").textContent = ar ? "الإرسال مجربش، جرب تاني" : "Sending failed, try again"; $("vf-s").textContent = T.eFail; $("vf-b").textContent = ar ? "جرب تاني" : "Try again"; $("vf").hidden = false; })
     .then(function () { if (!sentOk) { planeReset(); } });
 });
 $("msg").addEventListener("input", function () { $("cnt").textContent = this.value.length + " / 2000"; });
@@ -365,6 +390,9 @@ i.setAttribute('aria-label',ar?'الوضع الداكن':'Dark mode');
 i.checked=r.getAttribute('data-theme')!=='light';i.setAttribute('aria-checked',i.checked);
 i.addEventListener('change',function(){var d=i.checked;r.setAttribute('data-theme',d?'dark':'light');i.setAttribute('aria-checked',d);try{localStorage.setItem(K,d?'dark':'light')}catch(e){}});
 })();
+</script>
+<script>
+document.getElementById('vf-b').onclick=function(){document.getElementById('btn').click();};
 </script>
 </body>
 </html>
