@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://formsubmit.co; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="origin">
 <meta name="robots" content="noindex,nofollow">
-<title>فينو | شكاوى واقتراحات</title>
+<title>Bebo Tech | شكاوى واقتراحات</title>
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -264,6 +264,13 @@ html[data-theme=light] .rd-s1,html[data-theme=light] .rd-s2,html[data-theme=ligh
     <p class="intro" data-t="intro"></p>
     <p class="sub" data-t="sub"></p>
     <form id="f" autocomplete="off">
+      <label for="proj" data-t="lProj"></label>
+      <select id="proj">
+        <option value="vino" data-t="oVino"></option>
+        <option value="phinx" data-t="oPhinx"></option>
+        <option value="bebo" data-t="oBebo"></option>
+        <option value="other" data-t="oOther"></option>
+      </select>
       <label for="kind" data-t="lKind"></label>
       <select id="kind">
         <option value="suggestion" data-t="oSuggestion"></option>
@@ -326,7 +333,8 @@ html[data-theme=light] .rd-s1,html[data-theme=light] .rd-s2,html[data-theme=ligh
 var TO_EMAIL = "f15c898446a70e0fcea8d94d0eb97c79";
 var I18N = {
   ar: {
-    title: "فينو | شكاوى واقتراحات", brand: "فينو", intro: "أهلا بيك 👋 رأيك بيفرق معانا وبيساعدنا نخلي فينو أحسن 💚",
+    title: "Bebo Tech | شكاوى واقتراحات", brand: "Bebo Tech", intro: "أهلا بيك 👋 رأيك بيفرق معانا وبيساعدنا نخلي مشاريعنا أحسن 💚",
+    lProj: "المشروع", oVino: "🎓 فينو (بوت المذاكرة)", oPhinx: "🤖 فينكس (المساعد المصري)", oBebo: "🌐 موقع Bebo Tech", oOther: "✨ مشروع تاني / عام",
     sub: "اكتب لنا شكوى أو سؤال أو مشكلة أو اقتراح، ورأيك بيوصلنا مباشرة",
     lKind: "نوع الرسالة", oSuggestion: "💡 اقتراح", oComplaint: "😕 شكوى", oProblem: "🛠️ مشكلة", oQuestion: "❓ سؤال",
     lMsg: "اكتب رسالتك", pMsg: "اكتب هنا...", lName: "اسمك (اختياري)", lContact: "تليجرام أو إيميل للتواصل (اختياري)",
@@ -336,16 +344,17 @@ var I18N = {
     ok_problem: "تم بنجاح استلام مشكلتك وسيتم حلها قريبا", ok_question: "تم بنجاح استلام سؤالك وسيتم الرد عليه قريبا",
     eEmpty: "اكتب رسالتك الأول", eWait: "استنى شوية قبل ما تبعت رسالة تانية", eFail: "ماقدرناش نبعت رسالتك دلوقتي، جرب تاني بعد شوية",
     tTitle: "الشروط والأحكام",
-    t1: "تُرسَل رسالتك إلى المطوّر فقط، وقد تُستخدم لتحسين خدمة فينو.",
+    t1: "تُرسَل رسالتك إلى المطوّر فقط، وقد تُستخدم لتحسين مشاريع Bebo Tech.",
     t2: "لا نضمن تنفيذ كل اقتراح أو شكوى، ولا الردّ عليها.",
     t3: "يرجى عدم إدخال معلومات شخصية أو حساسة (كلمات المرور، أرقام الهواتف، العناوين، صور بطاقات الهوية).",
     t4: "يرجى استخدام لغة محترمة، وقد يتم تجاهل الرسائل المسيئة أو العشوائية.",
     t5: "الخدمة مجانية وتُقدَّم كما هي، وهذا النص لأغراض إرشادية وليس استشارة قانونية.",
-    footer: "© 2027 Techspher. جميع الحقوق محفوظة", subjectPrefix: "فينو | ", subjectNew: " جديدة",
+    footer: "© 2027 Techspher. جميع الحقوق محفوظة", subjectPrefix: "Bebo Tech | ", subjectNew: " جديدة",
     kinds: {suggestion: "اقتراح", complaint: "شكوى", problem: "مشكلة", question: "سؤال"}
   },
   en: {
-    title: "Vino | Complaints and suggestions", brand: "Vino", intro: "Hi there 👋 Your feedback matters and helps us make Vino better 💚",
+    title: "Bebo Tech | Complaints and suggestions", brand: "Bebo Tech", intro: "Hi there 👋 Your feedback matters and helps us make our projects better 💚",
+    lProj: "Project", oVino: "🎓 Vino (study bot)", oPhinx: "🤖 Phinx (Egyptian assistant)", oBebo: "🌐 Bebo Tech website", oOther: "✨ Other / general",
     sub: "Send us a complaint, question, problem or suggestion. We get it directly.",
     lKind: "Message type", oSuggestion: "💡 Suggestion", oComplaint: "😕 Complaint", oProblem: "🛠️ Problem", oQuestion: "❓ Question",
     lMsg: "Your message", pMsg: "Write here...", lName: "Your name (optional)", lContact: "Telegram or email to reach you (optional)",
@@ -355,12 +364,12 @@ var I18N = {
     ok_problem: "Your problem was received and will be solved soon", ok_question: "Your question was received and will be answered soon",
     eEmpty: "Please write your message first", eWait: "Please wait a moment before sending another message", eFail: "We could not send your message right now, please try again in a bit",
     tTitle: "Terms and conditions",
-    t1: "Your message goes to the developer only, and may be used to improve Vino.",
+    t1: "Your message goes to the developer only, and may be used to improve Bebo Tech projects.",
     t2: "There is no guarantee that every suggestion or complaint will be implemented or answered.",
     t3: "Please do not include personal or sensitive information (passwords, phone numbers, addresses, ID photos).",
     t4: "Use respectful language. Abusive or random messages may be ignored.",
     t5: "The service is free and provided as is. This text is informational, not legal advice.",
-    footer: "© 2027 Techspher. All rights reserved", subjectPrefix: "Vino | ", subjectNew: " new",
+    footer: "© 2027 Techspher. All rights reserved", subjectPrefix: "Bebo Tech | ", subjectNew: " new",
     kinds: {suggestion: "Suggestion", complaint: "Complaint", problem: "Problem", question: "Question"}
   }
 };
@@ -402,11 +411,12 @@ $("f").addEventListener("submit", function (e) {
   if (Date.now() - last < 20000) { err.textContent = T.eWait; err.style.display = "block"; return; }
   var k = $("kind").value, btn = $("btn");
   btn.disabled = true; btn.classList.add("busy"); $("bl").textContent = T.sending; $("pl").className = "pl pull"; var sentOk = false;
-  var ar = I18N.ar.kinds[k];
+  var ar = I18N.ar.kinds[k]; var pj = $("proj").value, pjl = {vino: "فينو", phinx: "فينكس", bebo: "موقع Bebo Tech", other: "مشروع تاني / عام"}[pj] || pj;
   var payload = {
-    _subject: "فينو | " + ar + " جديدة",
+    _subject: "Bebo Tech | " + pjl + " | " + ar + " جديدة",
     _template: "table",
     _captcha: "false",
+    "المشروع": pjl,
     "النوع": ar,
     "الرسالة": msg,
     "الاسم": san($("name").value, 60) || "-",
