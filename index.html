@@ -169,24 +169,26 @@ html[data-theme=light] .eb-frame{border-color:rgba(37,99,235,.32);box-shadow:ins
 /* From Uiverse.io by preet_7613 - https://uiverse.io/preet_7613/new-cougar-63
    MIT License, Copyright (c) preet_7613 (Preet) */
 .fc-face{display:block;width:130px;max-width:46vw;height:auto;margin:0 auto 10px;color:inherit;overflow:visible}
-.fc-face *{fill:none;stroke:currentColor;stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
-.fc-face .fc-all{opacity:.88;animation:fc-up .6s ease-out both}
-.fc-face .fc-nose{animation:fc-nose .8s .3s ease-out both}
-.fc-face .fc-arc{stroke-dasharray:102;animation:fc-draw .8s .3s ease-out both}
-.fc-face .fc-lid{animation:fc-blink 4s 1.1s infinite}
-.fc-face .fc-pup{animation:fc-look 4s 1.1s infinite}
-@keyframes fc-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:.88}}
-@keyframes fc-nose{from{transform:translateY(-14px)}to{transform:none}}
-@keyframes fc-draw{from{stroke-dashoffset:102}to{stroke-dashoffset:0}}
-@keyframes fc-blink{0%,40%,50%,100%{transform:none}43%,47%{transform:translateY(17.5px)}}
-@keyframes fc-look{0%,15%,100%{transform:none}25%,45%{transform:translateX(-9px)}55%,70%{transform:translateX(9px) translateY(4px)}85%{transform:translateY(5px)}}
+.fc-face .fc-eyes,.fc-face .fc-eye-lid,.fc-face .fc-mouth-left,.fc-face .fc-mouth-right,.fc-face .fc-nose,.fc-face .fc-pupil{animation:fc-eyes 1s .3s forwards}
+.fc-face .fc-eyes{animation-name:fc-eyes}
+.fc-face .fc-eye-lid{animation:fc-eye-lid 4s 1.3s infinite}
+.fc-face .fc-pupil{animation:fc-pupil 4s 1.3s infinite}
+.fc-face .fc-mouth-left{animation-name:fc-mouth-left}
+.fc-face .fc-mouth-right{animation-name:fc-mouth-right}
+.fc-face .fc-nose{animation-name:fc-nose}
+@keyframes fc-eye-lid{0%,40%,45%,100%{transform:translateY(0)}42.5%{transform:translateY(17.5px)}}
+@keyframes fc-eyes{from{transform:translateY(112.5px)}to{transform:translateY(15px)}}
+@keyframes fc-pupil{0%,37.5%,40%,45%,87.5%,100%{stroke-dashoffset:0;transform:translate(0,0)}12.5%,25%,62.5%,75%{stroke-dashoffset:0;transform:translate(-35px,0)}42.5%{stroke-dashoffset:35;transform:translate(0,17.5px)}}
+@keyframes fc-mouth-left{from,50%{stroke-dashoffset:-102}to{stroke-dashoffset:0}}
+@keyframes fc-mouth-right{from,50%{stroke-dashoffset:102}to{stroke-dashoffset:0}}
+@keyframes fc-nose{from{transform:translate(0,0)}to{transform:translate(0,22.5px)}}
 .fc-box{text-align:center}
 .fc-t{font-weight:700;margin:0 0 4px}
 .fc-s{margin:0 0 14px;font-size:.9em;opacity:.75}
 .fc-b{display:inline-block;padding:10px 22px;border-radius:12px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
 .fc-b:hover{background:rgba(127,127,127,.14)}
 .fc-b:focus-visible{outline:2px solid #22d3b6;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.fc-face .fc-all,.fc-face .fc-nose,.fc-face .fc-arc,.fc-face .fc-lid,.fc-face .fc-pup{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.fc-face .fc-eyes,.fc-face .fc-eye-lid,.fc-face .fc-mouth-left,.fc-face .fc-mouth-right,.fc-face .fc-nose,.fc-face .fc-pupil{animation:none!important}.fc-face .fc-eyes{transform:translateY(15px)}.fc-face .fc-nose{transform:translateY(22.5px)}}
 #vf[hidden]{display:none}</style>
 </head>
 <body>
@@ -220,7 +222,7 @@ html[data-theme=light] .eb-frame{border-color:rgba(37,99,235,.32);box-shadow:ins
       <div class="err" id="err"></div>
       <!-- From Uiverse.io by preet_7613 - https://uiverse.io/preet_7613/new-cougar-63
    MIT License, Copyright (c) preet_7613 (Preet) -->
-<div class="fc-box" id="vf" role="alert" hidden style="margin-top:16px"><svg class="fc-face" viewBox="0 0 270 235" aria-hidden="true" focusable="false"><g class="fc-all"><g class="fc-lid"><path d="M42 78 L98 78 L70 36 Z"/><path d="M172 78 L228 78 L200 36 Z"/></g><g class="fc-pup"><path d="M70 112 L72 112"/><path d="M200 112 L202 112"/></g><rect class="fc-nose" x="118" y="102" width="34" height="46" rx="14"/><path class="fc-arc" d="M62 182 C84 212 118 212 135 192"/><path class="fc-arc" d="M135 192 C152 212 186 212 208 182"/></g></svg><p class="fc-t" id="vf-t"></p><p class="fc-s" id="vf-s"></p><button type="button" class="fc-b" id="vf-b"></button></div>
+<div class="fc-box" id="vf" role="alert" hidden style="margin-top:16px"><svg class="fc-face" viewBox="0 0 320 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="25"><g class="fc-eyes" transform="translate(0,112.5)"><g transform="translate(15,0)"><polyline class="fc-eye-lid" points="37,0 0,120 75,120"/><polyline class="fc-pupil" points="55,120 55,155" stroke-dasharray="35 35"/></g><g transform="translate(230,0)"><polyline class="fc-eye-lid" points="37,0 0,120 75,120"/><polyline class="fc-pupil" points="55,120 55,155" stroke-dasharray="35 35"/></g></g><rect class="fc-nose" x="132.5" y="112.5" width="55" height="155" rx="4" ry="4"/><g transform="translate(65,334)" stroke-dasharray="102 102"><path class="fc-mouth-left" d="M 0 30 C 0 30 40 0 95 0"/><path class="fc-mouth-right" d="M 95 0 C 150 0 190 30 190 30"/></g></g></svg><p class="fc-t" id="vf-t"></p><p class="fc-s" id="vf-s"></p><button type="button" class="fc-b" id="vf-b"></button></div>
     </form>
   </div>
   <div id="okBox" class="ok" style="display:none">
